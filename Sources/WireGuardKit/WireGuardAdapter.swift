@@ -264,7 +264,7 @@ public class WireGuardAdapter {
 
                     wgSetConfig(handle, wgConfig)
                     #if os(iOS)
-                    wgDisableSomeRoamingForBrokenMobileSemantics(handle)
+                wgDisableSomeRoamingForBrokenMobileSemantics(handle)
                     #endif
 
                     self.state = .started(handle, settingsGenerator)
@@ -420,7 +420,7 @@ public class WireGuardAdapter {
         if case .started(let handle, _) = self.state {
             wgBumpSockets(handle)
         }
-        #elseif os(iOS)
+        #elseif os(iOS) || os(tvOS)
         switch self.state {
         case .started(let handle, let settingsGenerator):
             if path.status.isSatisfiable {
@@ -428,7 +428,9 @@ public class WireGuardAdapter {
                 self.logEndpointResolutionResults(resolutionResults)
 
                 wgSetConfig(handle, wgConfig)
+                #if os(iOS)
                 wgDisableSomeRoamingForBrokenMobileSemantics(handle)
+                #endif
                 wgBumpSockets(handle)
             } else {
                 self.logHandler(.verbose, "Connectivity offline, pausing backend.")

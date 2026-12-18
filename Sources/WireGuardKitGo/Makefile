@@ -20,6 +20,13 @@ GOARCH_arm64 := arm64
 GOARCH_x86_64 := amd64
 GOOS_macosx := darwin
 GOOS_iphoneos := ios
+GOOS_iphonesimulator := ios
+GOOS_appletvos := ios
+GOOS_appletvsimulator := ios
+
+# Go has no tvOS GOOS, so tvOS and the simulators build with GOOS=ios. The Go linker
+# copies the Mach-O build version from the cgo objects, which clang builds for the
+# SDK and deployment target Xcode passes in, so the archive is tagged for tvOS.
 
 build: $(DESTDIR)/libwg-go.a
 version-header: $(DESTDIR)/wireguard-go-version.h
